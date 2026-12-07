@@ -115,11 +115,11 @@ function App() {
             <div className="welcome-content">
 
               <span className="welcome-label">
-                SMART WEARABLE PAIN MONITORING SYSTEM
+                SMART WEARABLE PAIN LEVEL MONITORING SYSTEM
               </span>
 
               <h1>
-                Welcome to the Pain Monitoring Dashboard
+                Welcome to the Pain level Monitoring Dashboard
               </h1>
 
               <p>
@@ -157,7 +157,11 @@ function App() {
           return <AdminLogin onLogin={handleAdminLogin} />;
         }
 
-        return <Patients onSessionExpired={handleAdminSessionExpired} />;
+        return (
+          <Patients
+            onSessionExpired={handleAdminSessionExpired}
+          />
+        );
 
       case "Admin Dashboard":
 
@@ -200,7 +204,7 @@ function App() {
     staffUser?.full_name ||
     staffUser?.fullName ||
     staffUser?.username ||
-    (isAdminAuthenticated ? "Administrator" : "Guest");
+    (isAdminAuthenticated ? "Administrator" : "Welcome");
 
   const displayRole =
     staffUser?.role ||
@@ -327,7 +331,7 @@ function App() {
               <h2>{activePage}</h2>
 
               <p>
-                Smart Wearable Pain Monitoring System
+                Smart Wearable Pain Level Monitoring System
               </p>
             </div>
           </div>

@@ -80,16 +80,10 @@ function AdminLogin({ onLogin }) {
         </div>
 
         <div className="admin-login-heading">
-          <span>SMART WEARABLE PAIN MONITORING</span>
+          <span>SMART WEARABLE PAIN LEVEL MONITORING</span>
           <h1>Administrator Login</h1>
-          <p>
-            Sign in to access the system administration dashboard.
-          </p>
-        </div>
-
-        <div className="admin-security-message">
-          <ShieldCheck size={19} />
-          <span>Restricted administrator access</span>
+          
+          
         </div>
 
         <form onSubmit={handleSubmit} className="admin-login-form">
@@ -159,7 +153,7 @@ function AdminLogin({ onLogin }) {
 
         <div className="admin-login-footer">
           <ShieldCheck size={16} />
-          Authorized administrators only
+        
         </div>
 
       </div>

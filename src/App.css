@@ -2553,3 +2553,1244 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================
+   PATIENT REGISTRATION PAGE
+   Professional Medical Dashboard Design
+========================================== */
+
+.registration-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-sizing: border-box;
+  color: #1e293b;
+  font-family: inherit;
+}
+
+/* PAGE HEADING */
+
+.registration-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.registration-heading h2 {
+  margin: 0;
+  color: #172554;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.registration-heading-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf2ff;
+  color: #2563eb;
+  border-radius: 14px;
+}
+
+/* REGISTRATION FORM */
+
+.registration-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* SECTION TITLES */
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 5px;
+  color: #2563eb;
+}
+
+.form-section-title h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* INPUT GRID */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 25px;
+  width: 100%;
+}
+
+/* FORM GROUP */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 650;
+  color: #334155;
+}
+
+.form-group label span {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+/* INPUT WRAPPER */
+
+.input-wrapper {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: #f8fafc;
+  border: 1px solid #dce4ef;
+  border-radius: 9px;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+  color: #64748b;
+}
+
+.input-wrapper svg {
+  flex-shrink: 0;
+  color: #64748b;
+  transition: color 0.25s ease;
+}
+
+.input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 47px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 14px;
+  font-family: inherit;
+  box-shadow: none;
+}
+
+.input-wrapper input::placeholder {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.input-wrapper:focus-within {
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.input-wrapper:focus-within svg {
+  color: #2563eb;
+}
+
+/* FORM DIVIDER */
+
+.form-divider {
+  width: 100%;
+  height: 1px;
+  background: #e5eaf1;
+  margin: 5px 0;
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+
+.form-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.form-message svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.form-message.success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.form-message.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* ACTION BUTTONS */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 13px;
+  margin-top: 8px;
+  padding-top: 22px;
+  border-top: 1px solid #e5eaf1;
+}
+
+.form-actions button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 21px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* CLEAR BUTTON */
+
+.reset-button {
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.reset-button:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #1e293b;
+}
+
+/* REGISTER BUTTON */
+
+.register-button {
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.16);
+}
+
+.register-button:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.22);
+}
+
+.form-actions button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media screen and (max-width: 768px) {
+  .registration-page {
+    padding: 22px 18px;
+  }
+
+  .registration-heading {
+    margin-bottom: 24px;
+  }
+
+  .registration-heading h2 {
+    font-size: 22px;
+  }
+
+  .form-grid {
+    gap: 19px;
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 600px) {
+  .registration-page {
+    padding: 18px 13px;
+    border-radius: 10px;
+  }
+
+  .registration-heading {
+    margin-bottom: 21px;
+    padding-bottom: 17px;
+  }
+
+  .registration-heading h2 {
+    font-size: 19px;
+  }
+
+  .registration-heading-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .form-section-title h3 {
+    font-size: 15px;
+  }
+
+  .input-wrapper {
+    min-height: 47px;
+  }
+
+  .input-wrapper input {
+    height: 45px;
+    font-size: 13px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 11px;
+  }
+
+  .form-actions button {
+    width: 100%;
+    min-height: 47px;
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media screen and (max-width: 380px) {
+  .registration-page {
+    padding: 14px 10px;
+  }
+
+  .registration-heading h2 {
+    font-size: 17px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+  }
+
+  .input-wrapper {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .form-actions button {
+    font-size: 12px;
+    padding: 0 12px;
+  }
+}
+
+/* ============================================
+   LIVE MONITORING PAGE
+   SMART WEARABLE PAIN MONITORING SYSTEM
+============================================ */
+
+.live-monitoring-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 25px;
+  color: #1e293b;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* ============================================
+   PAGE HEADER
+============================================ */
+
+.monitoring-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.monitoring-header h1 {
+  margin: 0 0 8px;
+  color: #172554;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.monitoring-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  border-radius: 25px;
+  color: #047857;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+  animation: livePulse 1.8s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+}
+
+/* ============================================
+   LOADING AND ERROR MESSAGES
+============================================ */
+
+.live-monitoring-page > p {
+  color: #2563eb;
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+.live-monitoring-page > div[style] {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  margin-bottom: 20px;
+}
+
+/* ============================================
+   MONITORING STATISTICS
+============================================ */
+
+.monitoring-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.monitor-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 19px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  transition: all 0.25s ease;
+}
+
+.monitor-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+  border-color: #cbd5e1;
+}
+
+.monitor-stat-icon {
+  width: 49px;
+  height: 49px;
+  min-width: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.monitor-stat-icon.teal {
+  background: #ccfbf1;
+  color: #0d9488;
+}
+
+.monitor-stat-icon.gray {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.monitor-stat-icon.red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.monitor-stat-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.monitor-stat-card p {
+  margin: 0 0 7px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.monitor-stat-card h2 {
+  margin: 0;
+  color: #172554;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+/* ============================================
+   SECTION HEADINGS
+============================================ */
+
+.monitor-section-heading,
+.patient-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.monitor-section-heading h2,
+.patient-section-header h2 {
+  margin: 0 0 7px;
+  color: #172554;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.monitor-section-heading p,
+.patient-section-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.active-count {
+  padding: 9px 14px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ============================================
+   WEARABLE DEVICE GRID
+============================================ */
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 38px;
+}
+
+.device-card {
+  min-width: 0;
+  padding: 21px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  transition: all 0.25s ease;
+}
+
+.device-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.07);
+}
+
+/* DEVICE CARD HEADER */
+
+.device-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.device-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.device-icon {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 11px;
+}
+
+.device-name h3 {
+  margin: 0 0 5px;
+  color: #172554;
+  font-size: 15px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.device-name p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* DEVICE CONNECTION STATUS */
+
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.connection-status.disconnected {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* ============================================
+   PAIN LEVEL DISPLAY
+============================================ */
+
+.device-pain-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px;
+  background: #f8fafc;
+  border: 1px solid #edf1f5;
+  border-radius: 11px;
+  margin-bottom: 20px;
+}
+
+.device-pain-section p {
+  margin: 0 0 7px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pain-number {
+  color: #172554;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.pain-status {
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.pain-status.low {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.pain-status.moderate {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.pain-status.high {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* ============================================
+   PAIN WAVEFORM
+============================================ */
+
+.device-wave-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.device-wave-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.device-wave-heading > span:first-child svg {
+  color: #0d9488;
+}
+
+.wave-time {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.device-waveform {
+  width: 100%;
+  height: 120px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #edf1f5;
+  border-radius: 10px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.device-waveform .recharts-wrapper {
+  max-width: 100%;
+}
+
+.device-waveform .recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* ============================================
+   DEVICE CARD FOOTER
+============================================ */
+
+.device-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid #edf1f5;
+}
+
+.device-card-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.device-card-footer > div svg {
+  flex-shrink: 0;
+  color: #2563eb;
+}
+
+.device-card-footer > div span {
+  overflow-wrap: anywhere;
+}
+
+.device-card-footer button {
+  padding: 9px 13px;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.device-card-footer button:hover {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* ============================================
+   PATIENT AND DEVICE INFORMATION
+============================================ */
+
+.patient-device-section {
+  width: 100%;
+  padding: 23px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  box-sizing: border-box;
+}
+
+.patient-section-header {
+  margin-bottom: 22px;
+}
+
+/* SEARCH FIELD */
+
+.monitor-search {
+  width: 100%;
+  max-width: 480px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  margin-bottom: 20px;
+  background: #f8fafc;
+  border: 1px solid #dce4ef;
+  border-radius: 9px;
+  box-sizing: border-box;
+  color: #94a3b8;
+  transition: all 0.2s ease;
+}
+
+.monitor-search:focus-within {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.10);
+}
+
+.monitor-search svg {
+  flex-shrink: 0;
+}
+
+.monitor-search input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.monitor-search input::placeholder {
+  color: #94a3b8;
+}
+
+/* ============================================
+   PATIENT TABLE
+============================================ */
+
+.patient-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+.patient-device-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.patient-device-table thead {
+  background: #f1f5f9;
+}
+
+.patient-device-table th {
+  padding: 15px 14px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+.patient-device-table td {
+  padding: 15px 14px;
+  color: #475569;
+  font-size: 12px;
+  border-top: 1px solid #edf1f5;
+}
+
+.patient-device-table td strong {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.patient-device-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.patient-device-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.patient-device-table tbody tr td[colspan] {
+  padding: 30px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* ============================================
+   DEVICE DETAILS MODAL
+============================================ */
+
+.device-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+  box-sizing: border-box;
+}
+
+.device-modal {
+  width: 100%;
+  max-width: 490px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 26px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.22);
+  box-sizing: border-box;
+  animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.device-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 17px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.device-modal-header h2 {
+  margin: 0;
+  color: #172554;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.device-modal-header button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.device-modal-header button:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.device-modal > h3 {
+  margin: 0 0 20px;
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.device-modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.device-modal-details p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 13px 0;
+  color: #64748b;
+  font-size: 13px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.device-modal-details strong {
+  color: #334155;
+}
+
+.modal-close-button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 22px;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.modal-close-button:hover {
+  background: #1d4ed8;
+}
+
+/* ============================================
+   TABLET RESPONSIVENESS
+============================================ */
+
+@media screen and (max-width: 1024px) {
+  .live-monitoring-page {
+    padding: 20px;
+  }
+
+  .monitoring-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .device-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+}
+
+/* ============================================
+   MOBILE RESPONSIVENESS
+============================================ */
+
+@media screen and (max-width: 768px) {
+  .live-monitoring-page {
+    padding: 16px 12px;
+  }
+
+  .monitoring-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .monitoring-header h1 {
+    font-size: 21px;
+  }
+
+  .monitoring-stats {
+    gap: 12px;
+  }
+
+  .monitor-stat-card {
+    padding: 15px 12px;
+    gap: 10px;
+  }
+
+  .monitor-stat-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  .monitor-stat-card h2 {
+    font-size: 23px;
+  }
+
+  .monitor-stat-card p {
+    font-size: 11px;
+  }
+
+  .device-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .device-card {
+    padding: 17px;
+  }
+
+  .patient-device-section {
+    padding: 16px 12px;
+  }
+
+  .monitor-section-heading h2,
+  .patient-section-header h2 {
+    font-size: 17px;
+  }
+
+  .monitor-section-heading p,
+  .patient-section-header p {
+    font-size: 12px;
+  }
+
+  .device-modal {
+    padding: 20px;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE SCREENS
+============================================ */
+
+@media screen and (max-width: 480px) {
+  .live-monitoring-page {
+    padding: 13px 9px;
+  }
+
+  .monitoring-header h1 {
+    font-size: 19px;
+  }
+
+  .monitoring-header p {
+    font-size: 12px;
+  }
+
+  .monitoring-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .monitor-stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 13px 10px;
+  }
+
+  .monitor-stat-card h2 {
+    font-size: 22px;
+  }
+
+  .monitor-stat-card p {
+    font-size: 10px;
+  }
+
+  .monitor-section-heading,
+  .patient-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .active-count {
+    align-self: flex-start;
+  }
+
+  .device-card-header {
+    align-items: flex-start;
+  }
+
+  .device-name h3 {
+    font-size: 13px;
+  }
+
+  .connection-status {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .pain-number {
+    font-size: 26px;
+  }
+
+  .device-pain-section {
+    padding: 13px;
+  }
+
+  .pain-status {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .device-wave-heading {
+    font-size: 11px;
+  }
+
+  .wave-time {
+    font-size: 10px;
+  }
+
+  .device-card-footer {
+    align-items: flex-start;
+  }
+
+  .device-card-footer button {
+    padding: 8px 9px;
+  }
+
+  .monitor-search {
+    max-width: 100%;
+  }
+
+  .device-modal {
+    padding: 17px;
+  }
+}
+
+

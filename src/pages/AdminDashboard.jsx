@@ -577,13 +577,7 @@ function AdminDashboard() {
         <div>
           <strong>Live database integration</strong>
 
-          <p>
-            Dashboard statistics, pain alerts and sensor readings
-            are retrieved from the MySQL database through the
-            Node.js backend. Information refreshes automatically
-            every 10 seconds. Wearable connection status will
-            require actual device communication.
-          </p>
+
         </div>
       </div>
 

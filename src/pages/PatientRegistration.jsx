@@ -144,10 +144,6 @@ function PatientRegistration() {
       <div className="registration-heading">
         <div>
           <h2>Register New Patient</h2>
-          <p>
-            Enter the patient's personal information and
-            assign a wearable monitoring device.
-          </p>
         </div>
 
         <div className="registration-heading-icon">
@@ -241,9 +237,6 @@ function PatientRegistration() {
                 required
               />
             </div>
-            <small>
-              Notifications from caregivers and doctors will be sent to this email.
-            </small>
           </div>
 
         </div>
@@ -252,7 +245,7 @@ function PatientRegistration() {
 
         <div className="form-section-title">
           <Activity size={19} />
-          <h3>Device Assignment</h3>
+          <h3>Device and Medical Information</h3>
         </div>
 
         <div className="form-grid">
@@ -270,9 +263,6 @@ function PatientRegistration() {
                 required
               />
             </div>
-            <small>
-              Enter the unique ID of the patient's device.
-            </small>
           </div>
 
           <div className="form-group">
