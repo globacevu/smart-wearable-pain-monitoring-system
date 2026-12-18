@@ -1,7 +1,6 @@
 
 import { useState } from "react";
-
-const API = "http://localhost:5000/api";
+import { API_URL as API } from "../config/api";
 
 export default function StaffLogin({ onLogin }) {
   const [role, setRole] = useState("doctor");

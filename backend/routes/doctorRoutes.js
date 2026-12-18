@@ -1,3 +1,4 @@
+
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -11,7 +12,10 @@ const staffTable = "doctors";
 const assignmentTable = "doctor_assignments";
 const staffColumn = "doctor_id";
 
+// ==========================================
 // AUTHENTICATION
+// ==========================================
+
 function verifyRole(requiredRole) {
     return (req, res, next) => {
         const header = req.headers.authorization;
@@ -52,6 +56,10 @@ function verifyRole(requiredRole) {
 const verifyAdmin = verifyRole("admin");
 const verifyStaff = verifyRole(role);
 
+// ==========================================
+// CHECK ACTIVE DOCTOR
+// ==========================================
+
 async function checkActiveStaff(req, res) {
     const [rows] = await db.execute(
         `SELECT id FROM ${staffTable}
@@ -70,16 +78,28 @@ async function checkActiveStaff(req, res) {
     return true;
 }
 
-// REGISTER STAFF
+// ==========================================
+// REGISTER DOCTOR
+// ==========================================
+
 router.post("/register", verifyAdmin, async (req, res) => {
     try {
         const {
-            fullName, username, telephone,
-            email, password, specialization
+            fullName,
+            username,
+            telephone,
+            email,
+            password,
+            specialization
         } = req.body;
 
-        if (!fullName || !username || !telephone ||
-            !password || String(password).length < 8) {
+        if (
+            !fullName ||
+            !username ||
+            !telephone ||
+            !password ||
+            String(password).length < 8
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Provide name, username, telephone and a password of at least 8 characters."
@@ -129,6 +149,7 @@ router.post("/register", verifyAdmin, async (req, res) => {
         });
     } catch (error) {
         console.error("Doctor registration:", error);
+
         return res.status(500).json({
             success: false,
             message: "Registration failed."
@@ -136,7 +157,10 @@ router.post("/register", verifyAdmin, async (req, res) => {
     }
 });
 
-// LOGIN
+// ==========================================
+// DOCTOR LOGIN
+// ==========================================
+
 router.post("/login", async (req, res) => {
     try {
         const { username, password } = req.body;
@@ -156,8 +180,11 @@ router.post("/login", async (req, res) => {
 
         const staff = rows[0];
 
-        if (!staff || !staff.is_active ||
-            !(await bcrypt.compare(password, staff.password_hash))) {
+        if (
+            !staff ||
+            !staff.is_active ||
+            !(await bcrypt.compare(password, staff.password_hash))
+        ) {
             return res.status(401).json({
                 success: false,
                 message: "Incorrect username or password."
@@ -165,7 +192,11 @@ router.post("/login", async (req, res) => {
         }
 
         const token = jwt.sign(
-            { id: staff.id, username: staff.username, role },
+            {
+                id: staff.id,
+                username: staff.username,
+                role
+            },
             process.env.JWT_SECRET,
             { expiresIn: "8h" }
         );
@@ -185,6 +216,7 @@ router.post("/login", async (req, res) => {
         });
     } catch (error) {
         console.error("Doctor login:", error);
+
         return res.status(500).json({
             success: false,
             message: "Login failed."
@@ -192,7 +224,10 @@ router.post("/login", async (req, res) => {
     }
 });
 
-// PROFILE
+// ==========================================
+// DOCTOR PROFILE
+// ==========================================
+
 router.get("/me", verifyStaff, async (req, res) => {
     try {
         const [rows] = await db.execute(
@@ -210,21 +245,34 @@ router.get("/me", verifyStaff, async (req, res) => {
             });
         }
 
-        return res.json({ success: true, doctor: rows[0] });
+        return res.json({
+            success: true,
+            doctor: rows[0]
+        });
     } catch (error) {
         console.error(error);
-        return res.status(500).json({ success: false });
+
+        return res.status(500).json({
+            success: false
+        });
     }
 });
 
+// ==========================================
 // ASSIGN PATIENT
+// ==========================================
+
 router.post("/assignments", verifyAdmin, async (req, res) => {
     try {
         const staffId = Number(req.body.doctorId);
         const patientId = Number(req.body.patientId);
 
-        if (!Number.isInteger(staffId) || staffId < 1 ||
-            !Number.isInteger(patientId) || patientId < 1) {
+        if (
+            !Number.isInteger(staffId) ||
+            staffId < 1 ||
+            !Number.isInteger(patientId) ||
+            patientId < 1
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Valid doctorId and patientId required."
@@ -299,11 +347,17 @@ router.post("/assignments", verifyAdmin, async (req, res) => {
         });
     } catch (error) {
         console.error("Assignment:", error);
-        return res.status(500).json({ success: false });
+
+        return res.status(500).json({
+            success: false
+        });
     }
 });
 
+// ==========================================
 // VIEW ASSIGNMENTS
+// ==========================================
+
 router.get("/assignments", verifyAdmin, async (req, res) => {
     try {
         const [rows] = await db.execute(
@@ -311,10 +365,13 @@ router.get("/assignments", verifyAdmin, async (req, res) => {
                     a.doctor_id,
                     s.full_name AS doctor_name,
                     s.specialization,
-                    a.patient_id, p.patient_code,
+                    a.patient_id,
+                    p.patient_code,
                     p.full_name AS patient_name,
-                    p.device_id, a.assigned_by,
-                    a.is_active, a.assigned_at
+                    p.device_id,
+                    a.assigned_by,
+                    a.is_active,
+                    a.assigned_at
              FROM ${assignmentTable} a
              JOIN ${staffTable} s ON s.id = a.${staffColumn}
              JOIN patients p ON p.id = a.patient_id
@@ -328,15 +385,22 @@ router.get("/assignments", verifyAdmin, async (req, res) => {
         });
     } catch (error) {
         console.error(error);
-        return res.status(500).json({ success: false });
+
+        return res.status(500).json({
+            success: false
+        });
     }
 });
 
+// ==========================================
 // DEACTIVATE ASSIGNMENT
+// ==========================================
+
 router.delete("/assignments/:id", verifyAdmin, async (req, res) => {
     try {
         const [result] = await db.execute(
-            `UPDATE ${assignmentTable} SET is_active = 0
+            `UPDATE ${assignmentTable}
+             SET is_active = 0
              WHERE id = ? AND is_active = 1`,
             [req.params.id]
         );
@@ -348,12 +412,21 @@ router.delete("/assignments/:id", verifyAdmin, async (req, res) => {
             });
         }
 
-        return res.json({ success: true });
+        return res.json({
+            success: true
+        });
     } catch (error) {
         console.error(error);
-        return res.status(500).json({ success: false });
+
+        return res.status(500).json({
+            success: false
+        });
     }
 });
+
+// ==========================================
+// PATIENT FIELDS
+// ==========================================
 
 const patientFields = `
     p.id, p.patient_code, p.full_name, p.national_id,
@@ -361,30 +434,44 @@ const patientFields = `
     p.age, p.gender, p.is_active, p.created_at
 `;
 
+// ==========================================
 // ASSIGNED PATIENTS
+// ==========================================
+
 router.get("/my-patients", verifyStaff, async (req, res) => {
     try {
         if (!(await checkActiveStaff(req, res))) return;
 
         const [patients] = await db.execute(
             `SELECT ${patientFields},
-                    a.id AS assignment_id, a.assigned_at
+                    a.id AS assignment_id,
+                    a.assigned_at
              FROM ${assignmentTable} a
              JOIN patients p ON p.id = a.patient_id
              WHERE a.${staffColumn} = ?
-               AND a.is_active = 1 AND p.is_active = 1
+               AND a.is_active = 1
+               AND p.is_active = 1
              ORDER BY a.assigned_at DESC`,
             [req.staff.id]
         );
 
-        return res.json({ success: true, patients });
+        return res.json({
+            success: true,
+            patients
+        });
     } catch (error) {
         console.error(error);
-        return res.status(500).json({ success: false });
+
+        return res.status(500).json({
+            success: false
+        });
     }
 });
 
+// ==========================================
 // ALL ACTIVE REGISTERED PATIENTS
+// ==========================================
+
 router.get("/all-patients", verifyStaff, async (req, res) => {
     try {
         if (!(await checkActiveStaff(req, res))) return;
@@ -403,9 +490,62 @@ router.get("/all-patients", verifyStaff, async (req, res) => {
         });
     } catch (error) {
         console.error("Patient list:", error);
+
         return res.status(500).json({
             success: false,
             message: "Failed to load registered patients."
+        });
+    }
+});
+
+// ==========================================
+// NEW: GET LATEST SENSOR READINGS
+// GET /api/doctors/sensor-readings
+// ==========================================
+
+router.get("/sensor-readings", verifyStaff, async (req, res) => {
+    try {
+        if (!(await checkActiveStaff(req, res))) return;
+
+        const [readings] = await db.execute(
+            `SELECT
+                sr.id,
+                sr.patient_id AS patientId,
+                p.patient_code AS patientCode,
+                p.full_name AS patientName,
+                sr.device_id AS deviceId,
+                sr.heart_rate AS heartRate,
+                sr.spo2 AS spo2,
+                sr.temperature AS temperature,
+                sr.eda AS eda,
+                sr.pain_level AS painLevel,
+                sr.pain_category AS painCategory,
+                sr.created_at AS createdAt
+             FROM sensor_readings sr
+             INNER JOIN patients p
+                ON p.id = sr.patient_id
+             INNER JOIN (
+                SELECT patient_id, MAX(id) AS latest_id
+                FROM sensor_readings
+                GROUP BY patient_id
+             ) latest
+                ON latest.latest_id = sr.id
+             WHERE p.is_active = 1
+             ORDER BY sr.created_at DESC`
+        );
+
+        return res.json({
+            success: true,
+            total: readings.length,
+            readings
+        });
+
+    } catch (error) {
+        console.error("Doctor sensor readings error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to load sensor readings."
         });
     }
 });

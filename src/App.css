@@ -3793,4 +3793,47 @@ button {
   }
 }
 
+.sensor-reading-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #f7fafc;
+  border: 1px solid #edf1f5;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.sensor-reading-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sensor-reading-item small {
+  color: #77818d;
+  font-size: 11px;
+}
+
+.sensor-reading-item strong {
+  color: #263445;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.connection-status.connected {
+  color: #16a36a;
+}
+
+@media (max-width: 700px) {
+  .patient-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .patient-device-table {
+    min-width: 900px;
+  }
+}
+
 

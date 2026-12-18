@@ -105,7 +105,6 @@ async function verifyCaregiver(req, res, next) {
 
 // ==========================================
 // 3. REGISTER CAREGIVER
-// POST /api/caregivers/register
 // ==========================================
 
 router.post("/register", verifyAdmin, async (req, res) => {
@@ -199,7 +198,6 @@ router.post("/register", verifyAdmin, async (req, res) => {
 
 // ==========================================
 // 4. CAREGIVER LOGIN
-// POST /api/caregivers/login
 // ==========================================
 
 router.post("/login", async (req, res) => {
@@ -283,7 +281,6 @@ router.post("/login", async (req, res) => {
 
 // ==========================================
 // 5. CAREGIVER PROFILE
-// GET /api/caregivers/me
 // ==========================================
 
 router.get("/me", verifyCaregiver, async (req, res) => {
@@ -322,7 +319,6 @@ router.get("/me", verifyCaregiver, async (req, res) => {
 
 // ==========================================
 // 6. ASSIGN PATIENT TO CAREGIVER
-// POST /api/caregivers/assignments
 // ==========================================
 
 router.post("/assignments", verifyAdmin, async (req, res) => {
@@ -423,7 +419,6 @@ router.post("/assignments", verifyAdmin, async (req, res) => {
 
 // ==========================================
 // 7. VIEW ALL CAREGIVER ASSIGNMENTS
-// GET /api/caregivers/assignments
 // ==========================================
 
 router.get("/assignments", verifyAdmin, async (req, res) => {
@@ -464,7 +459,6 @@ router.get("/assignments", verifyAdmin, async (req, res) => {
 
 // ==========================================
 // 8. DEACTIVATE ASSIGNMENT
-// DELETE /api/caregivers/assignments/:id
 // ==========================================
 
 router.delete("/assignments/:id", verifyAdmin, async (req, res) => {
@@ -499,7 +493,6 @@ router.delete("/assignments/:id", verifyAdmin, async (req, res) => {
 
 // ==========================================
 // 9. VIEW OWN ASSIGNED PATIENTS
-// GET /api/caregivers/my-patients
 // ==========================================
 
 router.get("/my-patients", verifyCaregiver, async (req, res) => {
@@ -546,7 +539,6 @@ router.get("/my-patients", verifyCaregiver, async (req, res) => {
 
 // ==========================================
 // 10. VIEW ALL ACTIVE REGISTERED PATIENTS
-// GET /api/caregivers/all-patients
 // ==========================================
 
 router.get("/all-patients", verifyCaregiver, async (req, res) => {
@@ -581,6 +573,56 @@ router.get("/all-patients", verifyCaregiver, async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Failed to load registered patients."
+        });
+    }
+});
+
+// ==========================================
+// 11. GET LATEST SENSOR READINGS
+// GET /api/caregivers/sensor-readings
+// ==========================================
+
+router.get("/sensor-readings", verifyCaregiver, async (req, res) => {
+    try {
+        const [readings] = await db.execute(
+            `SELECT
+                sr.id,
+                sr.patient_id AS patientId,
+                p.patient_code AS patientCode,
+                p.full_name AS patientName,
+                sr.device_id AS deviceId,
+                sr.heart_rate AS heartRate,
+                sr.spo2 AS spo2,
+                sr.temperature AS temperature,
+                sr.eda AS eda,
+                sr.pain_level AS painLevel,
+                sr.pain_category AS painCategory,
+                sr.created_at AS createdAt
+             FROM sensor_readings sr
+             INNER JOIN patients p
+                ON p.id = sr.patient_id
+             INNER JOIN (
+                SELECT patient_id, MAX(id) AS latest_id
+                FROM sensor_readings
+                GROUP BY patient_id
+             ) latest
+                ON latest.latest_id = sr.id
+             WHERE p.is_active = 1
+             ORDER BY sr.created_at DESC`
+        );
+
+        return res.json({
+            success: true,
+            total: readings.length,
+            readings
+        });
+
+    } catch (error) {
+        console.error("Caregiver sensor readings error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to load sensor readings."
         });
     }
 });
