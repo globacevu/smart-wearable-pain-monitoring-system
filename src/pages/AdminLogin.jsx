@@ -41,9 +41,28 @@ function AdminLogin({ onLogin }) {
         }),
       });
 
-      const data = await response.json();
+      // Read response safely before parsing JSON.
+      const responseText = await response.text();
 
-      if (!response.ok || !data.success) {
+      let data = {};
+
+      if (responseText.trim()) {
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          throw new Error(
+            `Server returned an invalid response (HTTP ${response.status}). Check your backend login route.`
+          );
+        }
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || `Login failed. Server status: ${response.status}`
+        );
+      }
+
+      if (!data.success) {
         throw new Error(data.message || "Login failed.");
       }
 
@@ -51,18 +70,22 @@ function AdminLogin({ onLogin }) {
         throw new Error("Login token was not returned by the server.");
       }
 
-      // Save the real backend authentication token.
-      localStorage.setItem("adminToken", data.token);
+      if (!data.admin) {
+        throw new Error("Administrator information was not returned by the server.");
+      }
 
-      // Save administrator information.
+      // Save authentication information.
+      localStorage.setItem("adminToken", data.token);
       localStorage.setItem("adminUser", JSON.stringify(data.admin));
 
       onLogin(data.admin);
 
     } catch (err) {
+      console.error("Admin login error:", err);
+
       setError(
         err.message === "Failed to fetch"
-          ? "Cannot connect to the server. Please check that your backend is running."
+          ? "Cannot connect to the backend. Check that your backend is running on port 5001."
           : err.message
       );
     } finally {
@@ -81,8 +104,6 @@ function AdminLogin({ onLogin }) {
         <div className="admin-login-heading">
           <span>SMART WEARABLE PAIN LEVEL MONITORING</span>
           <h1>Administrator Login</h1>
-          
-          
         </div>
 
         <form onSubmit={handleSubmit} className="admin-login-form">
@@ -152,7 +173,6 @@ function AdminLogin({ onLogin }) {
 
         <div className="admin-login-footer">
           <ShieldCheck size={16} />
-        
         </div>
 
       </div>
